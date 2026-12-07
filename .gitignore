@@ -1,0 +1,6 @@
+output/
+*.pdf
+*.png
+sheet_batch.json
+_tmp_*.csv
+__pycache__/
