@@ -11,7 +11,7 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 DOCS_DIR = BASE_DIR / "docs"
 PORTAL_URL = "https://zhansultan-maratov.github.io/qa-portal/"
-ISSUE_DATE = "20 ноября 2026"
+ISSUE_DATE = "10 декабря 2026"
 
 GROUPS = [
     {

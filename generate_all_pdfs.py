@@ -29,7 +29,7 @@ def build_pack(items, out_pdf: Path, blank_names: bool = False):
     for idx, rec in enumerate(items):
         name = "" if blank_names else rec.get("full_name", "")
         vurl = build_verify_url(PORTAL_URL, rec["id"])
-        pages.append(cert_page_html(rec["id"], name, rec.get("issue_date", "20 ноября 2026"), vurl, idx))
+        pages.append(cert_page_html(rec["id"], name, rec.get("issue_date", "10 декабря 2026"), vurl, idx))
     tmp_html = out_pdf.with_suffix(".html")
     tmp_html.write_text(DOC_TEMPLATE.format(count=len(items), pages="\n".join(pages)), encoding="utf-8")
     render_pdf(tmp_html, out_pdf)

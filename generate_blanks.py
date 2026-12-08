@@ -261,7 +261,7 @@ def main():
     parser.add_argument("--prefix", default="QA-2026-05-", help="Префикс номера сертификата")
     parser.add_argument("--start", type=int, default=1, help="Начальный номер (например 1 -> 001)")
     parser.add_argument("--count", type=int, default=15, help="Количество бланков")
-    parser.add_argument("--date", default="20 ноября 2026", help="Дата выдачи на бланке")
+    parser.add_argument("--date", default="10 декабря 2026", help="Дата выдачи на бланке")
     parser.add_argument("--from-csv", default="", help="Опционально: путь к CSV с уже заполненными ФИО")
     parser.add_argument("--no-sync-registry", action="store_true", help="Не обновлять docs/registry.json и registry-template.csv")
     args = parser.parse_args()

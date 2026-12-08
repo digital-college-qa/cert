@@ -38,7 +38,7 @@ def main():
                 "id": cid,
                 "group": (row.get("group") or "").strip(),
                 "full_name": name,
-                "issue_date": (row.get("issue_date") or "").strip() or "20 ноября 2026",
+                "issue_date": (row.get("issue_date") or "").strip() or "10 декабря 2026",
                 "status": status,
                 "notes": (row.get("notes") or "").strip(),
             })

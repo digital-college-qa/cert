@@ -31,7 +31,7 @@ window.CERT_CONFIG = {
     mentorRole: "Ментор курса, выдал сертификат",
     directorName: "Талгат Сабитович",
     directorRole: "Директор ТОО «Диджитал Колледж»",
-    defaultIssueDate: "20 ноября 2026",
+    defaultIssueDate: "10 декабря 2026",
     portalLabelPrefix: "qa-portal · cert ·"
   }
 };
