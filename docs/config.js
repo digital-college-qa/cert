@@ -29,7 +29,7 @@ window.CERT_CONFIG = {
     ],
     mentorName: "Маратов Жансұлтан Маратұлы",
     mentorRole: "Ментор курса, выдал сертификат",
-    directorName: "Е. М. Мамырбеков",
+    directorName: "Талгат Сабитович",
     directorRole: "Директор ТОО «Диджитал Колледж»",
     defaultIssueDate: "20 ноября 2026",
     portalLabelPrefix: "qa-portal · cert ·"

@@ -116,7 +116,7 @@ def cert_page_html(cert_id: str, full_name: str, issue_date: str, verify_url: st
         </div>
         <div>
           <div class="t1-sig-line"></div>
-          <div class="t1-sig-name">Е. М. Мамырбеков</div>
+          <div class="t1-sig-name">Талгат Сабитович</div>
           <div class="t1-sig-role">Директор ТОО «Диджитал Колледж»</div>
         </div>
         <div>
