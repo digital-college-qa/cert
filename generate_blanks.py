@@ -18,6 +18,10 @@ import segno
 BASE_DIR = Path(__file__).resolve().parent
 DOCS_DIR = BASE_DIR / "docs"
 OUT_DIR = BASE_DIR / "output"
+# Persistent headless Chrome profile. With a fresh temp profile every launch Chrome
+# re-checks for a blank Windows password via LogonUser(""), which logs a failed
+# logon (4625) and locks the Windows account after 10 PDFs in 10 minutes.
+CHROME_PROFILE = Path(os.environ.get("LOCALAPPDATA", str(BASE_DIR))) / "qa-cert-chrome-profile"
 
 
 def make_qr_svg(url: str, dark_color: str = "#0A2552") -> str:
@@ -110,13 +114,13 @@ def cert_page_html(cert_id: str, full_name: str, issue_date: str, verify_url: st
       <div class="t1-footer">
         <div>
           <div class="t1-sig-line"></div>
-          <div class="t1-sig-name">Маратов Жансұлтан Маратұлы</div>
-          <div class="t1-sig-role">Ментор курса, выдал сертификат</div>
+          <div class="t1-sig-name">Ж. М. Маратов</div>
+          <div class="t1-sig-role">Ментор курса</div>
         </div>
         <div>
           <div class="t1-sig-line"></div>
           <div class="t1-sig-name">Талгат Сабитович</div>
-          <div class="t1-sig-role">Директор ТОО «Диджитал Колледж»</div>
+          <div class="t1-sig-role">Заместитель директора по учебно-производственной работе ТОО «Диджитал Колледж»</div>
         </div>
         <div>
           <div class="t1-date-label">Дата выдачи</div>
@@ -201,11 +205,11 @@ DOC_TEMPLATE = '''<!DOCTYPE html>
   .t1-skills {{ margin-top: 4.5mm; display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 8px; align-items: center; }}
   .t1-pill {{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(125, 211, 252, 0.34); color: #E0F2FE; font-size: 11px; font-weight: 500; white-space: nowrap; }}
   .t1-pill-dot {{ width: 5.5px; height: 5.5px; border-radius: 50%; background: #38BDF8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.85); flex-shrink: 0; }}
-  .t1-footer {{ margin-top: 5mm; padding-top: 4.5mm; border-top: 1px solid rgba(147, 197, 253, 0.18); display: grid; grid-template-columns: 1.25fr 1.15fr 0.72fr 1.38fr; gap: 16px; align-items: end; }}
-  .t1-sig-line {{ width: 86%; height: 1px; background: rgba(232, 196, 104, 0.45); margin-bottom: 9px; }}
+  .t1-footer {{ margin-top: 5mm; padding-top: 4.5mm; border-top: 1px solid rgba(147, 197, 253, 0.18); display: grid; grid-template-columns: 0.95fr 1.5fr 0.68fr 1.37fr; gap: 16px; align-items: start; }}
+  .t1-sig-line {{ width: 86%; height: 1px; background: rgba(232, 196, 104, 0.45); margin-top: 18px; margin-bottom: 9px; }}
   .t1-sig-name {{ font-size: 12.5px; font-weight: 700; color: #FFFFFF; line-height: 1.25; }}
-  .t1-sig-role {{ margin-top: 3px; font-size: 10.5px; color: #94A3B8; line-height: 1.3; }}
-  .t1-date-label {{ font-size: 10.5px; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.08em; }}
+  .t1-sig-role {{ margin-top: 3px; font-size: 10.2px; color: #94A3B8; line-height: 1.32; }}
+  .t1-date-label {{ margin-top: 14px; font-size: 10.5px; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.08em; }}
   .t1-date-val {{ margin-top: 4px; font-size: 13px; font-weight: 700; color: #F5D98B; line-height: 1.3; }}
   .t1-verify {{ display: flex; align-items: center; justify-content: flex-end; gap: 12px; }}
   .t1-verify-text {{ text-align: right; }}
@@ -245,6 +249,7 @@ def render_pdf(html_path: Path, pdf_path: Path):
             "--disable-gpu",
             "--no-sandbox",
             "--no-pdf-header-footer",
+            f"--user-data-dir={CHROME_PROFILE}",
             "--virtual-time-budget=5000",
             f"--print-to-pdf={pdf_path}",
             html_path.resolve().as_uri(),
