@@ -88,7 +88,6 @@ def cert_page_html(cert_id: str, full_name: str, issue_date: str, verify_url: st
         <div class="t1-eyebrow">Настоящий сертификат выдан</div>
         <div class="t1-name-block">
           <div class="t1-name-val">{full_name}</div>
-          <div class="t1-name-caption">ФАМИЛИЯ, ИМЯ, ОТЧЕСТВО</div>
         </div>
         <div class="t1-subtext">за успешное прохождение курса и защиту итогового проекта по дисциплине</div>
         <h1 class="t1-course-title">QA-тестирование программного обеспечения</h1>
