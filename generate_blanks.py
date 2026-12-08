@@ -100,11 +100,11 @@ def cert_page_html(cert_id: str, full_name: str, issue_date: str, verify_url: st
           <div class="t1-metric"><div class="t1-metric-val">Защищён</div><div class="t1-metric-lbl">итоговый QA-проект</div></div>
         </div>
         <div class="t1-skills">
-          <span class="t1-pill"><span class="t1-pill-dot"></span>Тест-дизайн и тест-кейсы</span>
-          <span class="t1-pill"><span class="t1-pill-dot"></span>Баг-репорты, Severity и Priority</span>
-          <span class="t1-pill"><span class="t1-pill-dot"></span>API · HTTP · JSON</span>
+          <span class="t1-pill"><span class="t1-pill-dot"></span>Тест-дизайн, чек-листы и кейсы</span>
+          <span class="t1-pill"><span class="t1-pill-dot"></span>Баг-репорты, Trello и ретест</span>
+          <span class="t1-pill"><span class="t1-pill-dot"></span>DevTools, HTTP и API (Bruno)</span>
           <span class="t1-pill"><span class="t1-pill-dot"></span>Автотесты Playwright</span>
-          <span class="t1-pill"><span class="t1-pill-dot"></span>Регресс и QA-отчёт</span>
+          <span class="t1-pill"><span class="t1-pill-dot"></span>UI/UX, регресс и QA-отчёт</span>
         </div>
       </div>
       <div class="t1-footer">
@@ -199,7 +199,7 @@ DOC_TEMPLATE = '''<!DOCTYPE html>
   .t1-metric-val {{ font-family: 'Montserrat', 'Segoe UI', sans-serif; font-size: 23px; font-weight: 800; color: #F5D98B; line-height: 1.15; }}
   .t1-metric-lbl {{ margin-top: 4px; font-size: 11.5px; color: #CBD5E1; }}
   .t1-skills {{ margin-top: 4.5mm; display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 8px; align-items: center; }}
-  .t1-pill {{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 14px; border-radius: 999px; background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(125, 211, 252, 0.34); color: #E0F2FE; font-size: 11.4px; font-weight: 500; white-space: nowrap; }}
+  .t1-pill {{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(125, 211, 252, 0.34); color: #E0F2FE; font-size: 11px; font-weight: 500; white-space: nowrap; }}
   .t1-pill-dot {{ width: 5.5px; height: 5.5px; border-radius: 50%; background: #38BDF8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.85); flex-shrink: 0; }}
   .t1-footer {{ margin-top: 5mm; padding-top: 4.5mm; border-top: 1px solid rgba(147, 197, 253, 0.18); display: grid; grid-template-columns: 1.25fr 1.15fr 0.72fr 1.38fr; gap: 16px; align-items: end; }}
   .t1-sig-line {{ width: 86%; height: 1px; background: rgba(232, 196, 104, 0.45); margin-bottom: 9px; }}

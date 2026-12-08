@@ -21,11 +21,11 @@ window.CERT_CONFIG = {
     projectStatus: "Защищён",
     projectLabel: "итоговый QA-проект",
     skills: [
-      "Тест-дизайн и тест-кейсы",
-      "Баг-репорты, Severity и Priority",
-      "API · HTTP · JSON",
+      "Тест-дизайн, чек-листы и кейсы",
+      "Баг-репорты, Trello и ретест",
+      "DevTools, HTTP и API (Bruno)",
       "Автотесты Playwright",
-      "Регресс и QA-отчёт"
+      "UI/UX, регресс и QA-отчёт"
     ],
     mentorName: "Маратов Жансұлтан Маратұлы",
     mentorRole: "Ментор курса, выдал сертификат",
