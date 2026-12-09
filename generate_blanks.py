@@ -207,7 +207,7 @@ DOC_TEMPLATE = '''<!DOCTYPE html>
   .t1-cert-num {{ margin-top: 4px; font-family: 'JetBrains Mono', 'Cascadia Code', monospace; font-size: 13.5px; font-weight: 600; color: #E0F2FE; letter-spacing: 0.06em; }}
   .t1-hero {{ margin-top: 1mm; }}
   .t1-eyebrow {{ font-size: 14.5px; font-weight: 500; color: #BAE6FD; }}
-  .t1-name-block {{ margin-top: 6mm; max-width: 82%; }}
+  .t1-name-block {{ margin-top: 5.5mm; max-width: 82%; }}
   .t1-name-val {{ font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; font-weight: 700; color: #FFFFFF; line-height: 1.08; min-height: 40px; padding-bottom: 5px; border-bottom: 1.5px solid rgba(232, 196, 104, 0.65); }}
   .t1-name-caption {{ margin-top: 6px; font-size: 10px; font-weight: 600; letter-spacing: 0.2em; color: rgba(186, 230, 253, 0.72); text-transform: uppercase; }}
   .t1-subtext {{ margin-top: 5mm; font-size: 14.5px; color: #CBD5E1; }}
@@ -220,13 +220,13 @@ DOC_TEMPLATE = '''<!DOCTYPE html>
   .t1-skills {{ margin-top: 4.5mm; display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 8px; align-items: center; }}
   .t1-pill {{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(125, 211, 252, 0.34); color: #E0F2FE; font-size: 11px; font-weight: 500; white-space: nowrap; }}
   .t1-pill-dot {{ width: 5.5px; height: 5.5px; border-radius: 50%; background: #38BDF8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.85); flex-shrink: 0; }}
-  .t1-footer {{ margin-top: 4mm; padding-top: 3.5mm; border-top: 1px solid rgba(147, 197, 253, 0.18); display: grid; grid-template-columns: 1.05fr 2.04fr 1.41fr; gap: 16px; align-items: end; }}
+  .t1-footer {{ margin-top: 2.4mm; padding-top: 2.4mm; border-top: 1px solid rgba(147, 197, 253, 0.22); display: grid; grid-template-columns: 1.05fr 2.04fr 1.41fr; gap: 16px; align-items: end; }}
   .t1-sig-col {{ display: flex; flex-direction: column; justify-content: flex-end; }}
-  .t1-sig-pad {{ height: 54px; display: flex; align-items: flex-end; justify-content: flex-start; padding-left: 8px; margin-bottom: -6px; position: relative; z-index: 2; }}
-  .t1-sig-img {{ height: 54px; width: auto; display: block; object-fit: contain; }}
+  .t1-sig-pad {{ height: 64px; display: flex; align-items: flex-end; justify-content: flex-start; padding-left: 8px; margin-bottom: -6px; position: relative; z-index: 2; }}
+  .t1-sig-img {{ height: 56px; width: auto; display: block; object-fit: contain; }}
   .t1-sig-line {{ width: 84%; height: 1px; background: rgba(232, 196, 104, 0.45); margin-bottom: 7px; }}
   .t1-dir-date-group {{ display: flex; flex-direction: column; justify-content: flex-end; }}
-  .t1-stamp-box {{ width: 100%; height: 62px; background: #FFFFFF; border-radius: 12px; border: 1.5px solid rgba(232, 196, 104, 0.6); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); margin-bottom: 8px; }}
+  .t1-stamp-box {{ width: 100%; height: 76px; background: #FFFFFF; border-radius: 12px; border: 1.5px solid rgba(232, 196, 104, 0.6); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); margin-bottom: 8px; }}
   .t1-dir-date-row {{ display: grid; grid-template-columns: 1.32fr 0.72fr; gap: 14px; align-items: start; }}
   .t1-sig-name {{ font-size: 13px; font-weight: 700; color: #FFFFFF; line-height: 1.25; }}
   .t1-sig-role {{ margin-top: 2px; font-size: 10.4px; color: #94A3B8; line-height: 1.3; }}
