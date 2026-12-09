@@ -196,14 +196,14 @@ DOC_TEMPLATE = '''<!DOCTYPE html>
   .t1-bg-svg {{ position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }}
   .t1-content {{ position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 3mm 4mm 2mm 4mm; }}
   .t1-header {{ display: flex; justify-content: space-between; align-items: flex-start; }}
-  .t1-logo-badge {{ background: #FFFFFF; border-radius: 13px; padding: 7px 11px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 0 1.5px rgba(232, 196, 104, 0.52); display: inline-flex; align-items: center; justify-content: center; }}
-  .t1-logo-img {{ width: 64px; height: auto; display: block; }}
+  .t1-logo-badge {{ background: #FFFFFF; border-radius: 14px; padding: 8px 13px; box-shadow: 0 10px 26px rgba(0, 0, 0, 0.36), 0 0 0 1.5px rgba(232, 196, 104, 0.55); display: inline-flex; align-items: center; justify-content: center; }}
+  .t1-logo-img {{ width: 88px; height: auto; display: block; }}
   .t1-cert-badge {{ text-align: right; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(232, 196, 104, 0.38); border-radius: 12px; padding: 10px 18px; }}
   .t1-cert-label {{ font-family: 'Montserrat', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.28em; color: #F3D27A; text-transform: uppercase; }}
   .t1-cert-num {{ margin-top: 4px; font-family: 'JetBrains Mono', 'Cascadia Code', monospace; font-size: 13.5px; font-weight: 600; color: #E0F2FE; letter-spacing: 0.06em; }}
-  .t1-hero {{ margin-top: 2mm; }}
+  .t1-hero {{ margin-top: 1mm; }}
   .t1-eyebrow {{ font-size: 14.5px; font-weight: 500; color: #BAE6FD; }}
-  .t1-name-block {{ margin-top: 9mm; max-width: 82%; }}
+  .t1-name-block {{ margin-top: 6mm; max-width: 82%; }}
   .t1-name-val {{ font-family: 'Cormorant Garamond', Georgia, serif; font-size: 36px; font-weight: 700; color: #FFFFFF; line-height: 1.08; min-height: 40px; padding-bottom: 5px; border-bottom: 1.5px solid rgba(232, 196, 104, 0.65); }}
   .t1-name-caption {{ margin-top: 6px; font-size: 10px; font-weight: 600; letter-spacing: 0.2em; color: rgba(186, 230, 253, 0.72); text-transform: uppercase; }}
   .t1-subtext {{ margin-top: 5mm; font-size: 14.5px; color: #CBD5E1; }}
@@ -216,23 +216,23 @@ DOC_TEMPLATE = '''<!DOCTYPE html>
   .t1-skills {{ margin-top: 4.5mm; display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 8px; align-items: center; }}
   .t1-pill {{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(125, 211, 252, 0.34); color: #E0F2FE; font-size: 11px; font-weight: 500; white-space: nowrap; }}
   .t1-pill-dot {{ width: 5.5px; height: 5.5px; border-radius: 50%; background: #38BDF8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.85); flex-shrink: 0; }}
-  .t1-footer {{ margin-top: 4.5mm; padding: 11px 20px 11px 22px; background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FC 100%); border: 1.5px solid rgba(232, 196, 104, 0.58); border-radius: 14px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32); display: grid; grid-template-columns: 1.12fr 1.25fr 0.72fr 1.41fr; gap: 16px; align-items: end; }}
+  .t1-footer {{ margin-top: 4.5mm; padding-top: 4mm; border-top: 1px solid rgba(147, 197, 253, 0.18); display: grid; grid-template-columns: 1.12fr 1.25fr 0.72fr 1.41fr; gap: 16px; align-items: end; }}
   .t1-sig-col {{ display: flex; flex-direction: column; justify-content: flex-end; }}
   .t1-sig-pad {{ height: 50px; display: flex; align-items: flex-end; justify-content: flex-start; padding-left: 8px; margin-bottom: -6px; position: relative; z-index: 2; }}
   .t1-sig-img {{ height: 52px; width: auto; display: block; object-fit: contain; }}
-  .t1-sig-line {{ width: 84%; height: 1px; background: rgba(15, 23, 42, 0.3); margin-bottom: 7px; }}
+  .t1-sig-line {{ width: 84%; height: 1px; background: rgba(232, 196, 104, 0.45); margin-bottom: 7px; }}
   .t1-facsimile-space {{ height: 52px; }}
-  .t1-sig-name {{ font-size: 13px; font-weight: 700; color: #0A2552; line-height: 1.25; }}
-  .t1-sig-role {{ margin-top: 2px; font-size: 10.4px; color: #475569; line-height: 1.3; }}
+  .t1-sig-name {{ font-size: 13px; font-weight: 700; color: #FFFFFF; line-height: 1.25; }}
+  .t1-sig-role {{ margin-top: 2px; font-size: 10.4px; color: #94A3B8; line-height: 1.3; }}
   .t1-date-col {{ padding-bottom: 2px; }}
-  .t1-date-label {{ font-size: 10px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.09em; }}
-  .t1-date-val {{ margin-top: 4px; font-size: 13.5px; font-weight: 800; color: #0A2552; line-height: 1.28; }}
+  .t1-date-label {{ font-size: 10px; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.09em; }}
+  .t1-date-val {{ margin-top: 4px; font-size: 13.5px; font-weight: 700; color: #F5D98B; line-height: 1.28; }}
   .t1-verify {{ display: flex; align-items: center; justify-content: flex-end; gap: 12px; }}
   .t1-verify-text {{ text-align: right; }}
-  .t1-verify-title {{ font-size: 11.5px; font-weight: 700; color: #0A2552; }}
-  .t1-verify-desc {{ margin-top: 2px; font-size: 9.8px; color: #64748B; line-height: 1.3; }}
-  .t1-verify-code {{ margin-top: 4px; font-family: 'JetBrains Mono', 'Cascadia Code', monospace; font-size: 9.5px; font-weight: 600; color: #1D4ED8; line-height: 1.3; }}
-  .t1-qr-box {{ width: 88px; height: 88px; background: #FFFFFF; border-radius: 8px; padding: 2px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }}
+  .t1-verify-title {{ font-size: 11.5px; font-weight: 700; color: #F8FAFC; }}
+  .t1-verify-desc {{ margin-top: 2px; font-size: 9.8px; color: #94A3B8; line-height: 1.3; }}
+  .t1-verify-code {{ margin-top: 4px; font-family: 'JetBrains Mono', 'Cascadia Code', monospace; font-size: 9.5px; font-weight: 500; color: #7DD3FC; line-height: 1.3; }}
+  .t1-qr-box {{ width: 86px; height: 86px; background: #FFFFFF; border-radius: 10px; padding: 3px; flex-shrink: 0; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(232, 196, 104, 0.5); display: flex; align-items: center; justify-content: center; }}
   .t1-qr-box svg {{ width: 100%; height: 100%; display: block; }}
   @media screen {{
     body {{ padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 20px; }}
