@@ -341,7 +341,7 @@
         if (matrix[r][c]) paths.push(`M${c},${r}h1v1h-1z`);
       }
     }
-    return `<svg viewBox="0 0 ${n} ${n}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><path fill="${fill}" d="${paths.join("")}"/></svg>`;
+    return `<svg viewBox="-2 -2 ${n + 4} ${n + 4}" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges"><rect x="-2" y="-2" width="${n + 4}" height="${n + 4}" fill="#FFFFFF"/><path fill="${fill}" d="${paths.join("")}"/></svg>`;
   }
 
   global.renderQRCodeSVG = renderQRCodeSVG;

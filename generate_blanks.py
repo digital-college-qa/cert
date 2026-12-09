@@ -31,10 +31,10 @@ def load_data_uri(filename: str) -> str:
     return "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
 
 
-def make_qr_svg(url: str, dark_color: str = "#0A2552") -> str:
+def make_qr_svg(url: str, dark_color: str = "#000000") -> str:
     qr = segno.make(url, error="m")
     buf = io.BytesIO()
-    qr.save(buf, kind="svg", xmldecl=False, dark=dark_color, light=None, border=0, scale=4)
+    qr.save(buf, kind="svg", xmldecl=False, dark=dark_color, light="#FFFFFF", border=2, scale=1, omitsize=True)
     return buf.getvalue().decode("utf-8")
 
 
@@ -232,7 +232,7 @@ DOC_TEMPLATE = '''<!DOCTYPE html>
   .t1-verify-title {{ font-size: 11.5px; font-weight: 700; color: #0A2552; }}
   .t1-verify-desc {{ margin-top: 2px; font-size: 9.8px; color: #64748B; line-height: 1.3; }}
   .t1-verify-code {{ margin-top: 4px; font-family: 'JetBrains Mono', 'Cascadia Code', monospace; font-size: 9.5px; font-weight: 600; color: #1D4ED8; line-height: 1.3; }}
-  .t1-qr-box {{ width: 76px; height: 76px; background: #FFFFFF; border-radius: 10px; padding: 5px; flex-shrink: 0; border: 1.5px solid #CBD5E1; display: flex; align-items: center; justify-content: center; }}
+  .t1-qr-box {{ width: 88px; height: 88px; background: #FFFFFF; border-radius: 8px; padding: 2px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }}
   .t1-qr-box svg {{ width: 100%; height: 100%; display: block; }}
   @media screen {{
     body {{ padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 20px; }}
