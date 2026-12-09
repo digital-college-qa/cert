@@ -5,7 +5,7 @@
     {
       "id": "QA-2026-04-001",
       "group": "1к 26-DCPS-04",
-      "full_name": "Султан Нургали",
+      "full_name": "Қамытбек Муслим",
       "issue_date": "10 декабря 2026",
       "status": "issued",
       "notes": ""
@@ -13,7 +13,7 @@
     {
       "id": "QA-2026-04-002",
       "group": "1к 26-DCPS-04",
-      "full_name": "Қамытбек Муслим",
+      "full_name": "Ерасыл Дәуіт",
       "issue_date": "10 декабря 2026",
       "status": "issued",
       "notes": ""
@@ -21,7 +21,7 @@
     {
       "id": "QA-2026-04-003",
       "group": "1к 26-DCPS-04",
-      "full_name": "Ерасыл Дәуіт",
+      "full_name": "Әділ Айбын",
       "issue_date": "10 декабря 2026",
       "status": "issued",
       "notes": ""
@@ -29,7 +29,7 @@
     {
       "id": "QA-2026-04-004",
       "group": "1к 26-DCPS-04",
-      "full_name": "Әділ Айбын",
+      "full_name": "Ілесбек Даниал",
       "issue_date": "10 декабря 2026",
       "status": "issued",
       "notes": ""
@@ -37,7 +37,7 @@
     {
       "id": "QA-2026-04-005",
       "group": "1к 26-DCPS-04",
-      "full_name": "Ілесбек Даниал",
+      "full_name": "Нуралы Кадыркул",
       "issue_date": "10 декабря 2026",
       "status": "issued",
       "notes": ""
@@ -45,7 +45,7 @@
     {
       "id": "QA-2026-04-006",
       "group": "1к 26-DCPS-04",
-      "full_name": "Нуралы Кадыркул",
+      "full_name": "Турсуналы Арнур",
       "issue_date": "10 декабря 2026",
       "status": "issued",
       "notes": ""
@@ -53,7 +53,7 @@
     {
       "id": "QA-2026-04-007",
       "group": "1к 26-DCPS-04",
-      "full_name": "Турсуналы Арнур",
+      "full_name": "Ержарықұлы Харун",
       "issue_date": "10 декабря 2026",
       "status": "issued",
       "notes": ""
@@ -61,7 +61,7 @@
     {
       "id": "QA-2026-04-008",
       "group": "1к 26-DCPS-04",
-      "full_name": "Ержарықұлы Харун",
+      "full_name": "Ислам Естемесов",
       "issue_date": "10 декабря 2026",
       "status": "issued",
       "notes": ""
@@ -69,7 +69,7 @@
     {
       "id": "QA-2026-04-009",
       "group": "1к 26-DCPS-04",
-      "full_name": "Ислам Естемесов",
+      "full_name": "Димаш Ахмет",
       "issue_date": "10 декабря 2026",
       "status": "issued",
       "notes": ""
@@ -77,7 +77,7 @@
     {
       "id": "QA-2026-04-010",
       "group": "1к 26-DCPS-04",
-      "full_name": "Димаш Ахмет",
+      "full_name": "Нанбаев Ильяс",
       "issue_date": "10 декабря 2026",
       "status": "issued",
       "notes": ""
@@ -85,7 +85,7 @@
     {
       "id": "QA-2026-04-011",
       "group": "1к 26-DCPS-04",
-      "full_name": "Нанбаев Ильяс",
+      "full_name": "Серік Нұрым",
       "issue_date": "10 декабря 2026",
       "status": "issued",
       "notes": ""
@@ -93,7 +93,7 @@
     {
       "id": "QA-2026-04-012",
       "group": "1к 26-DCPS-04",
-      "full_name": "Серік Нұрым",
+      "full_name": "Али Аскарулы",
       "issue_date": "10 декабря 2026",
       "status": "issued",
       "notes": ""
@@ -101,7 +101,7 @@
     {
       "id": "QA-2026-04-013",
       "group": "1к 26-DCPS-04",
-      "full_name": "Али Аскарулы",
+      "full_name": "Зангар Мукатай",
       "issue_date": "10 декабря 2026",
       "status": "issued",
       "notes": ""
@@ -109,7 +109,7 @@
     {
       "id": "QA-2026-04-014",
       "group": "1к 26-DCPS-04",
-      "full_name": "Зангар Мукатай",
+      "full_name": "Ешимов Ердос",
       "issue_date": "10 декабря 2026",
       "status": "issued",
       "notes": ""
@@ -117,21 +117,13 @@
     {
       "id": "QA-2026-04-015",
       "group": "1к 26-DCPS-04",
-      "full_name": "Ешимов Ердос",
-      "issue_date": "10 декабря 2026",
-      "status": "issued",
-      "notes": ""
-    },
-    {
-      "id": "QA-2026-04-016",
-      "group": "1к 26-DCPS-04",
       "full_name": "",
       "issue_date": "10 декабря 2026",
       "status": "pending",
       "notes": "Запасной бланк — впишите ФИО после защиты"
     },
     {
-      "id": "QA-2026-04-017",
+      "id": "QA-2026-04-016",
       "group": "1к 26-DCPS-04",
       "full_name": "",
       "issue_date": "10 декабря 2026",

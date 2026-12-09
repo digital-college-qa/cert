@@ -46,17 +46,21 @@ def main():
     all_recs = data["certificates"]
     named_recs = [r for r in all_recs if r.get("full_name")]
 
-    print("=== 1. Именные сертификаты (с ФИО студентов + живые QR) ===")
+    print(f"=== 1. Именные сертификаты (с ФИО студентов + живые QR) ===")
+    for old in OUT_NAMED.glob("ALL-*-students-named.pdf"):
+        old.unlink(missing_ok=True)
     for grp, slug in GROUP_SLUGS.items():
         grp_named = [r for r in named_recs if r.get("group") == grp]
         build_pack(grp_named, OUT_NAMED / f"{slug}-named.pdf", blank_names=False)
-    build_pack(named_recs, OUT_NAMED / "ALL-49-students-named.pdf", blank_names=False)
+    build_pack(named_recs, OUT_NAMED / f"ALL-{len(named_recs)}-students-named.pdf", blank_names=False)
 
-    print("\n=== 2. Пустые бланки (те же номера и QR + по 2 запасных на группу) ===")
+    print(f"\n=== 2. Пустые бланки (те же номера и QR + по 2 запасных на группу) ===")
+    for old in OUT_BLANKS.glob("ALL-*-blanks.pdf"):
+        old.unlink(missing_ok=True)
     for grp, slug in GROUP_SLUGS.items():
         grp_all = [r for r in all_recs if r.get("group") == grp]
         build_pack(grp_all, OUT_BLANKS / f"{slug}-blanks.pdf", blank_names=True)
-    build_pack(all_recs, OUT_BLANKS / "ALL-55-blanks.pdf", blank_names=True)
+    build_pack(all_recs, OUT_BLANKS / f"ALL-{len(all_recs)}-blanks.pdf", blank_names=True)
 
 
 if __name__ == "__main__":

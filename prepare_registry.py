@@ -19,7 +19,6 @@ GROUPS = [
         "prefix": "QA-2026-04-",
         "slug": "1k-26-DCPS-04",
         "students": [
-            "Султан Нургали",
             "Қамытбек Муслим",
             "Ерасыл Дәуіт",
             "Әділ Айбын",
@@ -147,10 +146,11 @@ def main():
         w.writeheader()
         w.writerows(records)
 
-    # 3. sheet_batch.json for gsheets mutate batch
+    # 3. sheet_batch.json for gsheets mutate batch (append 1 empty row to wipe old row 56 cleanly)
     sheet_rows = [["id", "group", "full_name", "issue_date", "status", "verify_url", "notes"]]
     for r in records:
         sheet_rows.append([r[k] for k in fieldnames])
+    sheet_rows.append(["", "", "", "", "", "", ""])
 
     batch_ops = [
         {"op": "write", "range": "Реестр!A1", "data": sheet_rows}
