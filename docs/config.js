@@ -27,10 +27,10 @@ window.CERT_CONFIG = {
       "Автотесты Playwright",
       "UI/UX, регресс и QA-отчёт"
     ],
-    mentorName: "Ж. М. Маратов",
+    mentorName: "Ж.М. Маратов",
     mentorRole: "Ментор курса",
-    directorName: "Талгат Сабитович",
-    directorRole: "Заместитель директора по учебно-производственной работе ТОО «Диджитал Колледж»",
+    directorName: "Е.М. Мамырбеков",
+    directorRole: "Директор ТОО «Диджитал Колледж»",
     defaultIssueDate: "10 декабря 2026",
     portalLabelPrefix: "qa-portal · cert ·"
   }

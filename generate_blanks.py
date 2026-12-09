@@ -6,6 +6,7 @@
   python generate_blanks.py --base-url "https://my-site.pages.dev/" --prefix "QA-2026-05-" --start 1 --count 20
 """
 import argparse
+import base64
 import csv
 import io
 import json
@@ -17,11 +18,17 @@ import segno
 
 BASE_DIR = Path(__file__).resolve().parent
 DOCS_DIR = BASE_DIR / "docs"
+ASSETS_DIR = DOCS_DIR / "assets"
 OUT_DIR = BASE_DIR / "output"
 # Persistent headless Chrome profile. With a fresh temp profile every launch Chrome
 # re-checks for a blank Windows password via LogonUser(""), which logs a failed
 # logon (4625) and locks the Windows account after 10 PDFs in 10 minutes.
 CHROME_PROFILE = Path(os.environ.get("LOCALAPPDATA", str(BASE_DIR))) / "qa-cert-chrome-profile"
+
+
+def load_data_uri(filename: str) -> str:
+    raw = (ASSETS_DIR / filename).read_bytes()
+    return "data:image/png;base64," + base64.b64encode(raw).decode("ascii")
 
 
 def make_qr_svg(url: str, dark_color: str = "#0A2552") -> str:
@@ -57,6 +64,8 @@ def logo_svg() -> str:
 
 def cert_page_html(cert_id: str, full_name: str, issue_date: str, verify_url: str, page_idx: int) -> str:
     qr_svg = make_qr_svg(verify_url)
+    logo_uri = load_data_uri("dc-logo.png")
+    sig_uri = load_data_uri("mentor-signature.png")
     date_parts = issue_date.rsplit(" ", 1)
     date_html = f"{date_parts[0]}<br>{date_parts[1]}" if len(date_parts) == 2 else issue_date
     pat_id = f"t1grid_{page_idx}"
@@ -82,7 +91,7 @@ def cert_page_html(cert_id: str, full_name: str, issue_date: str, verify_url: st
     </svg>
     <div class="t1-content">
       <div class="t1-header">
-        <div class="t1-brand">{logo_svg()}</div>
+        <div class="t1-logo-badge"><img class="t1-logo-img" src="{logo_uri}" alt="Digital College" /></div>
         <div class="t1-cert-badge">
           <div class="t1-cert-label">СЕРТИФИКАТ</div>
           <div class="t1-cert-num">№ {cert_id}</div>
@@ -112,17 +121,18 @@ def cert_page_html(cert_id: str, full_name: str, issue_date: str, verify_url: st
         </div>
       </div>
       <div class="t1-footer">
-        <div>
+        <div class="t1-sig-col">
+          <div class="t1-sig-pad"><img class="t1-sig-img" src="{sig_uri}" alt="Подпись ментора" /></div>
           <div class="t1-sig-line"></div>
-          <div class="t1-sig-name">Ж. М. Маратов</div>
+          <div class="t1-sig-name">Ж.М. Маратов</div>
           <div class="t1-sig-role">Ментор курса</div>
         </div>
-        <div>
-          <div class="t1-sig-line"></div>
-          <div class="t1-sig-name">Талгат Сабитович</div>
-          <div class="t1-sig-role">Заместитель директора по учебно-производственной работе ТОО «Диджитал Колледж»</div>
+        <div class="t1-sig-col">
+          <div class="t1-facsimile-space"></div>
+          <div class="t1-sig-name">Е.М. Мамырбеков</div>
+          <div class="t1-sig-role">Директор ТОО «Диджитал Колледж»</div>
         </div>
-        <div>
+        <div class="t1-date-col">
           <div class="t1-date-label">Дата выдачи</div>
           <div class="t1-date-val">{date_html}</div>
         </div>
@@ -186,7 +196,8 @@ DOC_TEMPLATE = '''<!DOCTYPE html>
   .t1-bg-svg {{ position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }}
   .t1-content {{ position: relative; z-index: 2; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding: 3mm 4mm 2mm 4mm; }}
   .t1-header {{ display: flex; justify-content: space-between; align-items: flex-start; }}
-  .t1-brand .dc-logo {{ width: 72px; height: 84px; filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35)); }}
+  .t1-logo-badge {{ background: #FFFFFF; border-radius: 13px; padding: 7px 11px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35), 0 0 0 1.5px rgba(232, 196, 104, 0.52); display: inline-flex; align-items: center; justify-content: center; }}
+  .t1-logo-img {{ width: 64px; height: auto; display: block; }}
   .t1-cert-badge {{ text-align: right; background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(232, 196, 104, 0.38); border-radius: 12px; padding: 10px 18px; }}
   .t1-cert-label {{ font-family: 'Montserrat', 'Segoe UI', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.28em; color: #F3D27A; text-transform: uppercase; }}
   .t1-cert-num {{ margin-top: 4px; font-family: 'JetBrains Mono', 'Cascadia Code', monospace; font-size: 13.5px; font-weight: 600; color: #E0F2FE; letter-spacing: 0.06em; }}
@@ -205,18 +216,23 @@ DOC_TEMPLATE = '''<!DOCTYPE html>
   .t1-skills {{ margin-top: 4.5mm; display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 8px; align-items: center; }}
   .t1-pill {{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(125, 211, 252, 0.34); color: #E0F2FE; font-size: 11px; font-weight: 500; white-space: nowrap; }}
   .t1-pill-dot {{ width: 5.5px; height: 5.5px; border-radius: 50%; background: #38BDF8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.85); flex-shrink: 0; }}
-  .t1-footer {{ margin-top: 5mm; padding-top: 4.5mm; border-top: 1px solid rgba(147, 197, 253, 0.18); display: grid; grid-template-columns: 0.95fr 1.5fr 0.68fr 1.37fr; gap: 16px; align-items: start; }}
-  .t1-sig-line {{ width: 86%; height: 1px; background: rgba(232, 196, 104, 0.45); margin-top: 18px; margin-bottom: 9px; }}
-  .t1-sig-name {{ font-size: 12.5px; font-weight: 700; color: #FFFFFF; line-height: 1.25; }}
-  .t1-sig-role {{ margin-top: 3px; font-size: 10.2px; color: #94A3B8; line-height: 1.32; }}
-  .t1-date-label {{ margin-top: 14px; font-size: 10.5px; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.08em; }}
-  .t1-date-val {{ margin-top: 4px; font-size: 13px; font-weight: 700; color: #F5D98B; line-height: 1.3; }}
+  .t1-footer {{ margin-top: 4.5mm; padding: 11px 20px 11px 22px; background: linear-gradient(180deg, #FFFFFF 0%, #F4F7FC 100%); border: 1.5px solid rgba(232, 196, 104, 0.58); border-radius: 14px; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32); display: grid; grid-template-columns: 1.12fr 1.25fr 0.72fr 1.41fr; gap: 16px; align-items: end; }}
+  .t1-sig-col {{ display: flex; flex-direction: column; justify-content: flex-end; }}
+  .t1-sig-pad {{ height: 50px; display: flex; align-items: flex-end; justify-content: flex-start; padding-left: 8px; margin-bottom: -6px; position: relative; z-index: 2; }}
+  .t1-sig-img {{ height: 52px; width: auto; display: block; object-fit: contain; }}
+  .t1-sig-line {{ width: 84%; height: 1px; background: rgba(15, 23, 42, 0.3); margin-bottom: 7px; }}
+  .t1-facsimile-space {{ height: 52px; }}
+  .t1-sig-name {{ font-size: 13px; font-weight: 700; color: #0A2552; line-height: 1.25; }}
+  .t1-sig-role {{ margin-top: 2px; font-size: 10.4px; color: #475569; line-height: 1.3; }}
+  .t1-date-col {{ padding-bottom: 2px; }}
+  .t1-date-label {{ font-size: 10px; font-weight: 700; color: #64748B; text-transform: uppercase; letter-spacing: 0.09em; }}
+  .t1-date-val {{ margin-top: 4px; font-size: 13.5px; font-weight: 800; color: #0A2552; line-height: 1.28; }}
   .t1-verify {{ display: flex; align-items: center; justify-content: flex-end; gap: 12px; }}
   .t1-verify-text {{ text-align: right; }}
-  .t1-verify-title {{ font-size: 11.5px; font-weight: 700; color: #F8FAFC; }}
-  .t1-verify-desc {{ margin-top: 2px; font-size: 9.8px; color: #94A3B8; line-height: 1.3; }}
-  .t1-verify-code {{ margin-top: 4px; font-family: 'JetBrains Mono', 'Cascadia Code', monospace; font-size: 9.5px; color: #7DD3FC; line-height: 1.3; }}
-  .t1-qr-box {{ width: 78px; height: 78px; background: #FFFFFF; border-radius: 10px; padding: 6px; flex-shrink: 0; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35), 0 0 0 2px rgba(232, 196, 104, 0.5); display: flex; align-items: center; justify-content: center; }}
+  .t1-verify-title {{ font-size: 11.5px; font-weight: 700; color: #0A2552; }}
+  .t1-verify-desc {{ margin-top: 2px; font-size: 9.8px; color: #64748B; line-height: 1.3; }}
+  .t1-verify-code {{ margin-top: 4px; font-family: 'JetBrains Mono', 'Cascadia Code', monospace; font-size: 9.5px; font-weight: 600; color: #1D4ED8; line-height: 1.3; }}
+  .t1-qr-box {{ width: 76px; height: 76px; background: #FFFFFF; border-radius: 10px; padding: 5px; flex-shrink: 0; border: 1.5px solid #CBD5E1; display: flex; align-items: center; justify-content: center; }}
   .t1-qr-box svg {{ width: 100%; height: 100%; display: block; }}
   @media screen {{
     body {{ padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 20px; }}
