@@ -1,17 +1,23 @@
 """
 Подготовка официального реестра сертификатов для 3 групп Digital College:
-  - 1к 26-DCPS-04 (15 студентов + 2 запасных бланка)
+  - 1к 26-DCPS-04 (14 студентов + 2 запасных бланка)
   - 1к 26-DCPS-05 (16 студентов + 2 запасных бланка)
   - 2к 25-DCPS-01 (18 студентов + 2 запасных бланка)
+
+Генерирует персональные скрытые токены для доступа только по QR-коду:
+  https://digital-college-qa.github.io/cert/?c=<token>
 """
 import csv
+import hashlib
 import json
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 DOCS_DIR = BASE_DIR / "docs"
-PORTAL_URL = "https://zhansultan-maratov.github.io/qa-portal/"
+DATA_DIR = DOCS_DIR / "data"
+PORTAL_URL = "https://digital-college-qa.github.io/cert/"
 ISSUE_DATE = "10 декабря 2026"
+TOKEN_SALT = "dc-qa-2026-verify-v1"
 
 GROUPS = [
     {
@@ -89,79 +95,97 @@ GROUPS = [
 ]
 
 
+def make_token(cert_id: str) -> str:
+    return hashlib.sha256(f"{TOKEN_SALT}:{cert_id}".encode("utf-8")).hexdigest()[:10]
+
+
 def main():
     records = []
     for g in GROUPS:
         idx = 1
         for name in g["students"]:
             cid = f"{g['prefix']}{idx:03d}"
+            tok = make_token(cid)
             records.append({
                 "id": cid,
                 "group": g["group"],
                 "full_name": name,
                 "issue_date": ISSUE_DATE,
                 "status": "issued",
-                "verify_url": f"{PORTAL_URL}?id={cid}",
+                "verify_url": f"{PORTAL_URL}?c={tok}",
                 "notes": "",
+                "token": tok,
             })
             idx += 1
         for _ in range(g["spares"]):
             cid = f"{g['prefix']}{idx:03d}"
+            tok = make_token(cid)
             records.append({
                 "id": cid,
                 "group": g["group"],
                 "full_name": "",
                 "issue_date": ISSUE_DATE,
                 "status": "pending",
-                "verify_url": f"{PORTAL_URL}?id={cid}",
+                "verify_url": f"{PORTAL_URL}?c={tok}",
                 "notes": "Запасной бланк — впишите ФИО после защиты",
+                "token": tok,
             })
             idx += 1
 
-    # 1. docs/registry.json
-    DOCS_DIR.mkdir(parents=True, exist_ok=True)
-    reg_payload = {
+    # 1. Individual per-token JSON files in docs/data/<token>.json (no public master list!)
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    for old in DATA_DIR.glob("*.json"):
+        old.unlink()
+    for r in records:
+        item = {
+            "id": r["id"],
+            "group": r["group"],
+            "full_name": r["full_name"],
+            "issue_date": r["issue_date"],
+            "status": r["status"],
+            "notes": r["notes"],
+        }
+        (DATA_DIR / f"{r['token']}.json").write_text(
+            json.dumps(item, ensure_ascii=False, indent=2), encoding="utf-8"
+        )
+
+    # Remove public docs/registry.json so no master list is publicly hosted
+    pub_reg = DOCS_DIR / "registry.json"
+    if pub_reg.exists():
+        pub_reg.unlink()
+
+    # 2. Local private master registry (gitignored!) for PDF generation
+    local_payload = {
         "portal_url": PORTAL_URL,
-        "updated_at": "2026-12-07",
-        "certificates": [
-            {
-                "id": r["id"],
-                "group": r["group"],
-                "full_name": r["full_name"],
-                "issue_date": r["issue_date"],
-                "status": r["status"],
-                "notes": r["notes"],
-            }
-            for r in records
-        ],
+        "updated_at": "2026-12-09",
+        "certificates": records,
     }
-    (DOCS_DIR / "registry.json").write_text(
-        json.dumps(reg_payload, ensure_ascii=False, indent=2), encoding="utf-8"
+    (BASE_DIR / "local-registry.json").write_text(
+        json.dumps(local_payload, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
-    # 2. registry-template.csv
+    # 3. registry-template.csv (local, gitignored)
     fieldnames = ["id", "group", "full_name", "issue_date", "status", "verify_url", "notes"]
     with open(BASE_DIR / "registry-template.csv", "w", encoding="utf-8-sig", newline="") as f:
         w = csv.DictWriter(f, fieldnames=fieldnames)
         w.writeheader()
-        w.writerows(records)
+        for r in records:
+            w.writerow({k: r[k] for k in fieldnames})
 
-    # 3. sheet_batch.json for gsheets mutate batch (append 1 empty row to wipe old row 56 cleanly)
+    # 4. sheet_batch.json for gsheets mutate batch
     sheet_rows = [["id", "group", "full_name", "issue_date", "status", "verify_url", "notes"]]
     for r in records:
         sheet_rows.append([r[k] for k in fieldnames])
     sheet_rows.append(["", "", "", "", "", "", ""])
 
-    batch_ops = [
-        {"op": "write", "range": "Реестр!A1", "data": sheet_rows}
-    ]
+    batch_ops = [{"op": "write", "range": "Реестр!A1", "data": sheet_rows}]
     (BASE_DIR / "sheet_batch.json").write_text(
         json.dumps(batch_ops, ensure_ascii=False, indent=2), encoding="utf-8"
     )
 
     issued = sum(1 for r in records if r["status"] == "issued")
     pending = sum(1 for r in records if r["status"] == "pending")
-    print(f"Prepared {len(records)} records: {issued} students + {pending} spare blanks.")
+    print(f"Prepared {len(records)} private QR records ({issued} students + {pending} spares) -> docs/data/*.json")
 
 
 if __name__ == "__main__":

@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
   <title>Проверка сертификата — Digital College</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -517,17 +518,13 @@
   <div class="portal-bg"></div>
   <div class="portal-shell">
     <header class="topbar">
-      <a class="topbar-brand" href="./">
+      <div class="topbar-brand">
         <div class="topbar-badge">DC</div>
         <div>
-          <div class="topbar-title">Digital College · Реестр сертификатов</div>
-          <div class="topbar-sub">Проверка подлинности и цифровая версия</div>
+          <div class="topbar-title">Digital College · Проверка сертификата</div>
+          <div class="topbar-sub">Доступ по персональному QR-коду</div>
         </div>
-      </a>
-      <form class="search-form" id="searchForm">
-        <input id="searchInput" type="text" placeholder="Номер, напр. QA-2026-05-001" autocomplete="off" />
-        <button type="submit">Проверить</button>
-      </form>
+      </div>
     </header>
 
     <main id="app">
@@ -547,8 +544,6 @@
     (function () {
       const cfg = window.CERT_CONFIG;
       const appEl = document.getElementById("app");
-      const searchForm = document.getElementById("searchForm");
-      const searchInput = document.getElementById("searchInput");
 
       function esc(str) {
         return String(str || "")
@@ -558,80 +553,25 @@
           .replace(/"/g, "&quot;");
       }
 
-      function normalizeId(raw) {
-        return String(raw || "").trim().toUpperCase();
-      }
-
-      function getRequestedId() {
+      function getToken() {
         const params = new URLSearchParams(window.location.search);
-        const q = params.get("id") || params.get("cert") || window.location.hash.replace(/^#/, "");
-        return normalizeId(q);
+        const raw = (params.get("c") || window.location.hash.replace(/^#/, "") || "").trim().toLowerCase();
+        return /^[a-z0-9_-]{6,32}$/.test(raw) ? raw : "";
       }
 
-      // RFC-4180 CSV parser (handles quoted commas & newlines from Google Sheets)
-      function parseCSV(text) {
-        const rows = [];
-        let row = [], field = "", inQuotes = false;
-        for (let i = 0; i < text.length; i++) {
-          const ch = text[i], next = text[i + 1];
-          if (inQuotes) {
-            if (ch === '"' && next === '"') { field += '"'; i++; }
-            else if (ch === '"') { inQuotes = false; }
-            else { field += ch; }
-          } else {
-            if (ch === '"') { inQuotes = true; }
-            else if (ch === ",") { row.push(field); field = ""; }
-            else if (ch === "\r" && next === "\n") { row.push(field); rows.push(row); row = []; field = ""; i++; }
-            else if (ch === "\n" || ch === "\r") { row.push(field); rows.push(row); row = []; field = ""; }
-            else { field += ch; }
-          }
-        }
-        if (field.length > 0 || row.length > 0) { row.push(field); rows.push(row); }
-        if (rows.length < 2) return [];
-        const headers = rows[0].map((h) => h.trim().toLowerCase().replace(/^\ufeff/, ""));
-        const idx = (names) => headers.findIndex((h) => names.includes(h));
-        const iId = idx(["id", "number", "номер", "cert_id"]);
-        const iGroup = idx(["group", "группа"]);
-        const iName = idx(["full_name", "name", "фио", "студент"]);
-        const iDate = idx(["issue_date", "date", "дата", "дата выдачи"]);
-        const iStatus = idx(["status", "статус"]);
-        const iNotes = idx(["notes", "project", "примечание"]);
-
-        const records = [];
-        for (let r = 1; r < rows.length; r++) {
-          const cols = rows[r];
-          const id = normalizeId(cols[iId]);
-          if (!id) continue;
-          records.push({
-            id,
-            group: iGroup >= 0 ? (cols[iGroup] || "").trim() : "",
-            full_name: (cols[iName] || "").trim(),
-            issue_date: (cols[iDate] || "").trim() || cfg.course.defaultIssueDate,
-            status: ((cols[iStatus] || "").trim() || "").toLowerCase(),
-            notes: (cols[iNotes] || "").trim()
-          });
-        }
-        return records;
-      }
-
-      async function loadRegistry() {
-        if (cfg.googleSheetCsvUrl && cfg.googleSheetCsvUrl.trim()) {
-          const sep = cfg.googleSheetCsvUrl.includes("?") ? "&" : "?";
-          const res = await fetch(cfg.googleSheetCsvUrl + sep + "_ts=" + Date.now(), { cache: "no-store" });
-          if (!res.ok) throw new Error("Не удалось загрузить Google Таблицу (" + res.status + ")");
-          return parseCSV(await res.text());
-        }
-        const res = await fetch("./registry.json?_ts=" + Date.now(), { cache: "no-store" });
-        if (!res.ok) throw new Error("Не удалось загрузить registry.json");
-        const data = await res.json();
-        return (Array.isArray(data) ? data : data.certificates || []).map((rec) => ({
-          id: normalizeId(rec.id),
+      async function loadByToken(token) {
+        const res = await fetch("./data/" + encodeURIComponent(token) + ".json?_ts=" + Date.now(), { cache: "no-store" });
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error("Ошибка проверки (" + res.status + ")");
+        const rec = await res.json();
+        return {
+          id: (rec.id || "").trim().toUpperCase(),
           group: (rec.group || "").trim(),
           full_name: (rec.full_name || "").trim(),
           issue_date: (rec.issue_date || "").trim() || cfg.course.defaultIssueDate,
           status: (rec.status || "").trim().toLowerCase(),
           notes: (rec.notes || "").trim()
-        }));
+        };
       }
 
       function logoSVG() {
@@ -768,49 +708,30 @@
         return "https://www.linkedin.com/profile/add?" + p.toString();
       }
 
-      function renderLanding(records) {
-        const demoIssued = records.find((r) => r.full_name && r.status !== "revoked");
-        const demoPending = records.find((r) => !r.full_name && r.status !== "revoked");
-        const chips = [];
-        if (demoIssued) chips.push(`<a class="demo-chip" href="?id=${encodeURIComponent(demoIssued.id)}">Пример выданного: ${esc(demoIssued.id)}</a>`);
-        if (demoPending) chips.push(`<a class="demo-chip" href="?id=${encodeURIComponent(demoPending.id)}">Пример бланка до активации: ${esc(demoPending.id)}</a>`);
-
+      function renderQRPrompt() {
+        document.title = "Проверка сертификата — Digital College";
         appEl.innerHTML = `
           <div class="landing-card">
-            <h1>Проверка подлинности сертификата</h1>
-            <p>Введите номер сертификата из верхнего правого угла бланка (например, <code>QA-2026-05-001</code>) или отсканируйте QR-код камерой телефона.</p>
-            <form class="search-form" id="landingForm" style="margin:0 auto; max-width:460px;">
-              <input id="landingInput" type="text" placeholder="Например: QA-2026-05-001" autocomplete="off" />
-              <button type="submit">Найти</button>
-            </form>
-            ${chips.length ? `<div class="demo-links">${chips.join("")}</div>` : ""}
+            <h1>Доступ только по QR-коду</h1>
+            <p style="margin-bottom:0;">Для проверки подлинности и просмотра цифровой версии сертификата отсканируйте персональный QR-код в правом нижнем углу документа камерой телефона.</p>
           </div>`;
-        const lf = document.getElementById("landingForm");
-        const li = document.getElementById("landingInput");
-        lf.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const id = normalizeId(li.value);
-          if (id) window.location.search = "?id=" + encodeURIComponent(id);
-        });
       }
 
-      function renderRecord(id, records) {
-        searchInput.value = id;
-        const rec = records.find((r) => r.id === id);
+      function renderRecord(token, rec) {
         const verifyUrl = window.location.origin !== "null"
-          ? window.location.origin + window.location.pathname + "?id=" + encodeURIComponent(id)
-          : "https://qa-portal.kz/cert/?id=" + encodeURIComponent(id);
+          ? window.location.origin + window.location.pathname + "?c=" + encodeURIComponent(token)
+          : "https://digital-college-qa.github.io/cert/?c=" + encodeURIComponent(token);
 
         if (!rec) {
-          document.title = `Сертификат ${id} не найден — Digital College`;
+          document.title = "Сертификат не найден — Digital College";
           appEl.innerHTML = `
             <div class="status-card error">
               <div class="status-left">
                 <div class="status-icon">!</div>
                 <div>
-                  <div class="status-pill">Не найден в реестре</div>
-                  <div class="status-heading">Сертификат № ${esc(id)} не обнаружен</div>
-                  <div class="status-desc">Проверьте правильность номера в поле поиска выше. Если сертификат выдан только что, обратитесь к ментору курса.</div>
+                  <div class="status-pill">Не найден</div>
+                  <div class="status-heading">Сертификат не обнаружен</div>
+                  <div class="status-desc">Ссылка недействительна или устарела. Отсканируйте QR-код на оригинале сертификата ещё раз.</div>
                 </div>
               </div>
             </div>`;
@@ -818,14 +739,14 @@
         }
 
         if (rec.status === "revoked" || rec.status === "отозван") {
-          document.title = `Сертификат ${id} отозван — Digital College`;
+          document.title = `Сертификат ${rec.id} отозван — Digital College`;
           appEl.innerHTML = `
             <div class="status-card error">
               <div class="status-left">
                 <div class="status-icon">×</div>
                 <div>
                   <div class="status-pill">Аннулирован</div>
-                  <div class="status-heading">Сертификат № ${esc(id)} отозван</div>
+                  <div class="status-heading">Сертификат № ${esc(rec.id)} отозван</div>
                   <div class="status-desc">Данный номер числится в реестре как недействительный.${rec.notes ? " Причина: " + esc(rec.notes) : ""}</div>
                 </div>
               </div>
@@ -833,9 +754,8 @@
           return;
         }
 
-        // Blank exists in registry, awaiting name binding after defense
         if (!rec.full_name || rec.status === "pending" || rec.status === "ожидает") {
-          document.title = `Бланк ${id} подтверждён — Digital College`;
+          document.title = `Бланк ${rec.id} подтверждён — Digital College`;
           appEl.innerHTML = `
             <div class="status-card pending">
               <div class="status-left">
@@ -856,7 +776,6 @@
           return;
         }
 
-        // Fully issued & verified!
         document.title = `${rec.full_name} — Сертификат ${rec.id}`;
         const liUrl = buildLinkedInUrl(rec, verifyUrl);
         appEl.innerHTML = `
@@ -891,31 +810,26 @@
         });
       }
 
-      searchForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        const id = normalizeId(searchInput.value);
-        if (id) window.location.search = "?id=" + encodeURIComponent(id);
-      });
-
-      loadRegistry()
-        .then((records) => {
-          const id = getRequestedId();
-          if (!id) renderLanding(records);
-          else renderRecord(id, records);
-        })
-        .catch((err) => {
-          appEl.innerHTML = `
-            <div class="status-card error">
-              <div class="status-left">
-                <div class="status-icon">!</div>
-                <div>
-                  <div class="status-pill">Ошибка загрузки реестра</div>
-                  <div class="status-heading">Не удалось загрузить данные сертификатов</div>
-                  <div class="status-desc">${esc(err.message)}</div>
+      const token = getToken();
+      if (!token) {
+        renderQRPrompt();
+      } else {
+        loadByToken(token)
+          .then((rec) => renderRecord(token, rec))
+          .catch((err) => {
+            appEl.innerHTML = `
+              <div class="status-card error">
+                <div class="status-left">
+                  <div class="status-icon">!</div>
+                  <div>
+                    <div class="status-pill">Ошибка загрузки</div>
+                    <div class="status-heading">Не удалось проверить сертификат</div>
+                    <div class="status-desc">${esc(err.message)}</div>
+                  </div>
                 </div>
-              </div>
-            </div>`;
-        });
+              </div>`;
+          });
+      }
     })();
   </script>
 </body>

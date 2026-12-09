@@ -1,21 +1,17 @@
 """
 Генератор всех печатных PDF-пакетов для 3 групп Digital College
-с живыми QR-кодами на https://zhansultan-maratov.github.io/qa-portal/?id=<ID>
-
-Создаёт два комплекта:
-  1) output/named/  — готовые именные сертификаты (49 студентов, по группам + общий PDF)
-  2) output/blanks/ — пустые бланки с теми же номерами и QR + 6 запасных (55 бланков, по группам + общий PDF)
+с персональными QR-кодами (доступ только по QR):
+  https://digital-college-qa.github.io/cert/?c=<token>
 """
 import json
 import re
 from pathlib import Path
-from generate_blanks import cert_page_html, DOC_TEMPLATE, build_verify_url, render_pdf
+from generate_blanks import cert_page_html, DOC_TEMPLATE, render_pdf
 
 BASE_DIR = Path(__file__).resolve().parent
-REG_PATH = BASE_DIR / "docs" / "registry.json"
+REG_PATH = BASE_DIR / "local-registry.json"
 OUT_NAMED = BASE_DIR / "output" / "named"
 OUT_BLANKS = BASE_DIR / "output" / "blanks"
-PORTAL_URL = "https://zhansultan-maratov.github.io/qa-portal/"
 
 GROUP_SLUGS = {
     "1к 26-DCPS-04": "1k-26-DCPS-04",
@@ -28,7 +24,7 @@ def build_pack(items, out_pdf: Path, blank_names: bool = False):
     pages = []
     for idx, rec in enumerate(items):
         name = "" if blank_names else rec.get("full_name", "")
-        vurl = build_verify_url(PORTAL_URL, rec["id"])
+        vurl = rec["verify_url"]
         pages.append(cert_page_html(rec["id"], name, rec.get("issue_date", "10 декабря 2026"), vurl, idx))
     tmp_html = out_pdf.with_suffix(".html")
     tmp_html.write_text(DOC_TEMPLATE.format(count=len(items), pages="\n".join(pages)), encoding="utf-8")
@@ -46,7 +42,7 @@ def main():
     all_recs = data["certificates"]
     named_recs = [r for r in all_recs if r.get("full_name")]
 
-    print(f"=== 1. Именные сертификаты (с ФИО студентов + живые QR) ===")
+    print("=== 1. Именные сертификаты (с ФИО студентов + живые QR) ===")
     for old in OUT_NAMED.glob("ALL-*-students-named.pdf"):
         old.unlink(missing_ok=True)
     for grp, slug in GROUP_SLUGS.items():
@@ -54,7 +50,7 @@ def main():
         build_pack(grp_named, OUT_NAMED / f"{slug}-named.pdf", blank_names=False)
     build_pack(named_recs, OUT_NAMED / f"ALL-{len(named_recs)}-students-named.pdf", blank_names=False)
 
-    print(f"\n=== 2. Пустые бланки (те же номера и QR + по 2 запасных на группу) ===")
+    print("\n=== 2. Пустые бланки (те же номера и QR + по 2 запасных на группу) ===")
     for old in OUT_BLANKS.glob("ALL-*-blanks.pdf"):
         old.unlink(missing_ok=True)
     for grp, slug in GROUP_SLUGS.items():
