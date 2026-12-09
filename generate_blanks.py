@@ -121,22 +121,26 @@ def cert_page_html(cert_id: str, full_name: str, issue_date: str, verify_url: st
         </div>
       </div>
       <div class="t1-footer">
-        <div class="t1-sig-col">
-          <div class="t1-sig-pad"><img class="t1-sig-img" src="{sig_uri}" alt="Подпись ментора" /></div>
-          <div class="t1-sig-line"></div>
-          <div class="t1-sig-name">Ж.М. Маратов</div>
-          <div class="t1-sig-role">Ментор курса</div>
-        </div>
-        <div class="t1-dir-date-group">
-          <div class="t1-stamp-box"></div>
-          <div class="t1-dir-date-row">
+        <div class="t1-footer-left">
+          <div class="t1-upper-row">
+            <div>
+              <div class="t1-sig-pad"><img class="t1-sig-img" src="{sig_uri}" alt="Подпись ментора" /></div>
+              <div class="t1-sig-line"></div>
+            </div>
+            <div class="t1-stamp-box"></div>
+          </div>
+          <div class="t1-lower-row">
+            <div>
+              <div class="t1-sig-name">Ж.М. Маратов</div>
+              <div class="t1-sig-role">Ментор курса</div>
+            </div>
             <div>
               <div class="t1-sig-name">Е.М. Мамырбеков</div>
               <div class="t1-sig-role">Директор ТОО «Диджитал Колледж»</div>
             </div>
             <div class="t1-date-col">
               <div class="t1-date-label">Дата выдачи</div>
-              <div class="t1-date-val">{date_html}</div>
+              <div class="t1-date-val">{issue_date}</div>
             </div>
           </div>
         </div>
@@ -220,19 +224,19 @@ DOC_TEMPLATE = '''<!DOCTYPE html>
   .t1-skills {{ margin-top: 4.5mm; display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 8px; align-items: center; padding-bottom: 2.5mm; border-bottom: 1px solid rgba(147, 197, 253, 0.24); }}
   .t1-pill {{ display: inline-flex; align-items: center; justify-content: center; gap: 6px; padding: 7px 11px; border-radius: 999px; background: rgba(14, 165, 233, 0.14); border: 1px solid rgba(125, 211, 252, 0.34); color: #E0F2FE; font-size: 11px; font-weight: 500; white-space: nowrap; }}
   .t1-pill-dot {{ width: 5.5px; height: 5.5px; border-radius: 50%; background: #38BDF8; box-shadow: 0 0 8px rgba(56, 189, 248, 0.85); flex-shrink: 0; }}
-  .t1-footer {{ margin-top: 0; padding-top: 2.5mm; display: grid; grid-template-columns: 1.05fr 2.04fr 1.41fr; gap: 16px; align-items: end; }}
-  .t1-sig-col {{ display: flex; flex-direction: column; justify-content: flex-end; }}
+  .t1-footer {{ margin-top: 0; padding-top: 2.5mm; display: grid; grid-template-columns: 3.16fr 1.41fr; gap: 16px; align-items: end; }}
+  .t1-footer-left {{ display: flex; flex-direction: column; }}
+  .t1-upper-row {{ display: grid; grid-template-columns: 1.05fr 2.04fr; gap: 16px; align-items: end; margin-bottom: 7px; }}
   .t1-sig-pad {{ height: 82px; display: flex; align-items: flex-end; justify-content: flex-start; padding-left: 8px; margin-bottom: -6px; position: relative; z-index: 2; }}
   .t1-sig-img {{ height: 60px; width: auto; display: block; object-fit: contain; }}
-  .t1-sig-line {{ width: 84%; height: 1px; background: rgba(232, 196, 104, 0.45); margin-bottom: 7px; }}
-  .t1-dir-date-group {{ display: flex; flex-direction: column; justify-content: flex-end; }}
-  .t1-stamp-box {{ width: 100%; height: 94px; background: #FFFFFF; border-radius: 12px; border: 1.5px solid rgba(232, 196, 104, 0.6); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); margin-bottom: 8px; }}
-  .t1-dir-date-row {{ display: grid; grid-template-columns: 1.32fr 0.72fr; gap: 14px; align-items: start; }}
+  .t1-sig-line {{ width: 84%; height: 1px; background: rgba(232, 196, 104, 0.45); }}
+  .t1-stamp-box {{ width: 100%; height: 82px; background: #FFFFFF; border-radius: 12px; border: 1.5px solid rgba(232, 196, 104, 0.6); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28); }}
+  .t1-lower-row {{ display: grid; grid-template-columns: 1.05fr 1.24fr 0.80fr; gap: 16px; align-items: start; }}
   .t1-sig-name {{ font-size: 13px; font-weight: 700; color: #FFFFFF; line-height: 1.25; }}
   .t1-sig-role {{ margin-top: 2px; font-size: 10.4px; color: #94A3B8; line-height: 1.3; }}
-  .t1-date-col {{ padding-bottom: 0; }}
-  .t1-date-label {{ font-size: 10px; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.09em; }}
-  .t1-date-val {{ margin-top: 3px; font-size: 13.5px; font-weight: 700; color: #F5D98B; line-height: 1.28; }}
+  .t1-date-col {{ padding-top: 1px; }}
+  .t1-date-label {{ font-size: 10px; font-weight: 700; color: #94A3B8; text-transform: uppercase; letter-spacing: 0.09em; line-height: 1.2; }}
+  .t1-date-val {{ margin-top: 3px; font-size: 13px; font-weight: 700; color: #F5D98B; line-height: 1.25; white-space: nowrap; }}
   .t1-verify {{ display: flex; align-items: center; justify-content: flex-end; gap: 12px; }}
   .t1-verify-text {{ text-align: right; }}
   .t1-verify-title {{ font-size: 11.5px; font-weight: 700; color: #F8FAFC; }}
