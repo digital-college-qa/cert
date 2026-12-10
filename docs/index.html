@@ -485,6 +485,35 @@
       border-radius: 12px;
       border: 1.5px solid rgba(232, 196, 104, 0.6);
       box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+      display: grid;
+      grid-template-columns: 1.24fr 0.80fr;
+      gap: 16px;
+      align-items: center;
+      padding: 6px 14px;
+      overflow: hidden;
+    }
+    .t1-dir-sig-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-left: 6px;
+    }
+    .t1-dir-sig-img {
+      height: 54px;
+      width: auto;
+      display: block;
+      object-fit: contain;
+    }
+    .t1-stamp-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .t1-stamp-img {
+      height: 98px;
+      width: 98px;
+      display: block;
+      object-fit: contain;
     }
     .t1-lower-row {
       display: grid;
@@ -672,7 +701,10 @@
                         <div class="t1-sig-pad"><img class="t1-sig-img" src="./assets/mentor-signature.png" alt="Подпись ментора" /></div>
                         <div class="t1-sig-line"></div>
                       </div>
-                      <div class="t1-stamp-box"></div>
+                      <div class="t1-stamp-box">
+                        <div class="t1-dir-sig-wrap"><img class="t1-dir-sig-img" src="./assets/director-signature.png" alt="Подпись директора" /></div>
+                        <div class="t1-stamp-wrap"><img class="t1-stamp-img" src="./assets/college-stamp.png" alt="Печать ТОО Диджитал Колледж" /></div>
+                      </div>
                     </div>
                     <div class="t1-lower-row">
                       <div>
